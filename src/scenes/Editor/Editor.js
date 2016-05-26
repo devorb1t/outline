@@ -3,6 +3,7 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 
 import {
+  resetEditor,
   updateText,
   replaceText,
 } from 'actions/EditorActions';
@@ -10,12 +11,11 @@ import {
   saveDocumentAsync,
 } from 'actions/DocumentActions';
 
-import styles from './Editor.scss';
-import 'assets/styles/codemirror.css';
-
 import Layout, { Title } from 'components/Layout';
 import Flex from 'components/Flex';
 import MarkdownEditor from 'components/MarkdownEditor';
+import AtlasPreviewLoading from 'components/AtlasPreviewLoading';
+import CenteredContent from 'components/CenteredContent';
 
 import SaveAction from './components/SaveAction';
 import MoreAction from './components/MoreAction';
@@ -31,7 +31,9 @@ class Editor extends Component {
 
   componentDidMount = () => {
     const atlasId = this.props.routeParams.id;
-    this.setState({ atlasId: atlasId });
+    this.setState({
+      atlasId: atlasId,
+    });
   }
 
   onSave = () => {
@@ -88,6 +90,7 @@ const mapStateToProps = (state) => {
 
 const mapDispatchToProps = (dispatch) => {
   return bindActionCreators({
+    resetEditor,
     updateText,
     replaceText,
     saveDocumentAsync,
