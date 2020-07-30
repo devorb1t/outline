@@ -42,13 +42,14 @@ class NewDocumentMenu extends React.Component<Props> {
     if (this.redirectTo) return <Redirect to={this.redirectTo} push />;
 
     const { collections, policies, label, ...rest } = this.props;
+    const singleCollection = collections.orderedData.length === 1;
 
     return (
       <DropdownMenu
         label={
           label || (
             <Button icon={<PlusIcon />} small>
-              New doc…
+              New doc{singleCollection ? "" : "…"}
             </Button>
           )
         }
@@ -65,7 +66,7 @@ class NewDocumentMenu extends React.Component<Props> {
               onClick={() => this.handleNewDocument(collection.id)}
               disabled={!can.update}
             >
-              <CollectionIcon collection={collection} /> {collection.name}
+              <CollectionIcon collection={collection} />&nbsp;{collection.name}
             </DropdownMenuItem>
           );
         })}
